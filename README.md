@@ -1,46 +1,65 @@
-# Getting Started with Create React App
+# Auth Screens (Login & Register)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a simple, responsive authentication UI built with React + TypeScript and Tailwind classes. It provides side-by-side login and registration flows with friendly validation, loading states, and light/dark styling.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- support 2 modes: dark mode and light mode.
+- Client-side validation for email format, password length, and matching confirmation on registration.
+- Disabled submit buttons until required fields are filled; login shows a brief loading state.
 
-### `npm start`
+## Tech
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- React 19 + TypeScript (Create React App 5)
+- Tailwind CSS utilities (configured via `tailwind.config.js`)
+- Assets in `public` (`login_*` / `register_*` illustrations)
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+Prerequisites: Node 18+ is recommended. Use either Yarn or npm.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+# install dependencies
+yarn
 
-### `npm run build`
+# start dev server (uses PORT from .env, default here is 3333)
+yarn start
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# run tests
+yarn test
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# production build
+yarn build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The app runs at `http://localhost:3333` (set via `PORT` in `.env`).
 
-### `npm run eject`
+## Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- `src/App.tsx`: switches between login/register screens.
+- `src/components/Login.tsx`: login form with email/password validation, remember-me checkbox, and loading feedback.
+- `src/components/Register.tsx`: registration form with name/email/password confirmation checks.
+- `src/types/auth.ts`: shared type for auth mode toggling.
+- `src/index.css`: Tailwind base imports and light/dark helpers.
+- `public/`: static illustrations.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Screenshots
+![Login — light web](public/screenshot/screenshot%20login%20page%20light%20web.png)
+![Login — dark web](public/screenshot/screenshot%20login%20page%20dark%20web.png)
+![Register — light web](public/screenshot/screenshot%20register%20page%20light%20web.png)
+![Register — dark web](public/screenshot/screenshot%20register%20page%20dark%20web.png)
+![Login — light mobile](public/screenshot/screenshot%20login%20page%20light%20mobile.png)
+![Login — dark mobile](public/screenshot/screenshot%20login%20page%20dark%20mobile.png)
+![Register — light mobile](public/screenshot/screenshot%20register%20page%20light%20mobile.png)
+![Register — dark mobile](public/screenshot/screenshot%20register%20page%20dark%20mobile.png)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Screen Recordings
+- [Login — light mode](public/screen%20record/screen%20record%20login%20light%20mode.mov)
+- [Login — dark mode](public/screen%20record/screen%20record%20login%20dark%20mode.mov)
+- [Register — light mode](public/screen%20record/screen%20record%20register%20light%20mode.mov)
+- [Register — dark mode](public/screen%20record/screen%20record%20register%20dark%20mode.mov)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Notes
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- The forms are frontend-only for demos
+- Dark mode styles are present—apply a `.dark` class on the root element to activate.
